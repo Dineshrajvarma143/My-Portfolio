@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-hud: 'Orbitron', sans-serif;
+  
+  --animate-scanline: scanline 12s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-spin-reverse: spin-reverse 25s linear infinite;
+  --animate-grid-pan: grid-pan 40s linear infinite;
+  
+  @keyframes scanline {
+    0% { transform: translateY(-100vh); }
+    100% { transform: translateY(100vh); }
+  }
+  @keyframes spin-reverse {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @keyframes grid-pan {
+    0% { background-position: 0 0; }
+    100% { background-position: 40px 40px; }
+  }
+}
+
+:root {
+  /* Default Cyan Theme */
+  --hud-color-primary: 0, 240, 255;      /* #00f0ff */
+  --hud-color-secondary: 0, 162, 255;    /* #00a2ff */
+  --hud-color-bg: 5, 6, 8;
+  --hud-color-panel: 10, 12, 16;
+  --hud-glow-intensity: 0.35;
+  
+  --background: #050608;
+  --foreground: #d1f4ff;
+}
+
+/* Theme classes to shift entire dashboard color variables */
+.theme-cyan {
+  --hud-color-primary: 0, 240, 255;
+  --hud-color-secondary: 0, 122, 255;
+  --hud-glow-intensity: 0.35;
+  --foreground: #d1f4ff;
+}
+
+.theme-amber {
+  --hud-color-primary: 255, 157, 0;      /* #ff9d00 */
+  --hud-color-secondary: 255, 90, 0;     /* #ff5a00 */
+  --hud-glow-intensity: 0.4;
+  --foreground: #ffeec7;
+}
+
+.theme-crimson {
+  --hud-color-primary: 255, 42, 42;      /* #ff2a2a */
+  --hud-color-secondary: 190, 0, 0;      /* #be0000 */
+  --hud-glow-intensity: 0.45;
+  --foreground: #ffd5d5;
+}
+
+body {
+  background: rgb(var(--hud-color-bg));
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom UI Scanlines & Backdrop Grid */
+.hud-grid-bg {
+  background-image: 
+    linear-gradient(rgba(var(--hud-color-primary), 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--hud-color-primary), 0.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.hud-glow-border {
+  border: 1px solid rgba(var(--hud-color-primary), 0.3);
+  box-shadow: 0 0 10px rgba(var(--hud-color-primary), calc(var(--hud-glow-intensity) * 0.5));
+}
+
+.hud-glow-text {
+  text-shadow: 0 0 8px rgba(var(--hud-color-primary), var(--hud-glow-intensity));
+}
+
+.hud-glow-text-secondary {
+  text-shadow: 0 0 8px rgba(var(--hud-color-secondary), var(--hud-glow-intensity));
+}
+
+/* Futuristic Scanline Overlay */
+.scanline::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), 
+  linear-gradient(
+    90deg, 
+    rgba(255, 0, 0, 0.06), 
+    rgba(0, 255, 0, 0.02), 
+    rgba(0, 0, 255, 0.06)
+  );
+  aspect-ratio: 16/9;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.7;
+}
+
+/* Glow filters */
+.glow-svg {
+  filter: drop-shadow(0 0 4px rgba(var(--hud-color-primary), 0.8));
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(var(--hud-color-bg), 1);
+  border-left: 1px solid rgba(var(--hud-color-primary), 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--hud-color-primary), 0.3);
+  border: 1px solid rgba(var(--hud-color-primary), 0.5);
+  box-shadow: 0 0 5px rgba(var(--hud-color-primary), 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--hud-color-primary), 0.6);
+}
+
+/* Clip paths for angled corners */
+.clip-hud-corner {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+.clip-hud-corner-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 6px) 0,
+    100% 6px,
+    100% 100%,
+    6px 100%,
+    0 calc(100% - 6px)
+  );
+}
